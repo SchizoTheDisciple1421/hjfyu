@@ -4,6 +4,7 @@ WORKDIR /app
 COPY ["dreammakers-super-api(6).zip","/tmp/source.zip"]
 RUN unzip -q /tmp/source.zip -x '.env.local' '.gitignore' && rm /tmp/source.zip
 ENV NEXT_TELEMETRY_DISABLED=1
+RUN npm pkg set 'dependencies.@google/genai=1.38.0'
 RUN npm install --no-audit --no-fund && npm run build && npm prune --omit=dev --no-audit --no-fund
 FROM node:22-bookworm-slim
 WORKDIR /app
